@@ -4,7 +4,7 @@ Projet d'équipe (4 personnes) : un agent vocal qui prend les commandes téléph
 
 **Mes contributions (Yassine) :** cadrage du cas d'usage et pilotage de l'équipe ; intégration des travaux en parallèle ; la « Salle des appels » (agents IA qui appellent des clients en parallèle pour écouler le stock qui périme, prix plancher et réservation de stock transactionnelle dans l'ERP) ; banc de mesure de latence vocale et correctifs (premier son ~2,4 s → ~1,7 s).
 
-Équipe : Yassine, Aymane Bouhsain, Ayoub Saoud, [4e membre]. Les données de l'entreprise fictive ne sont pas incluses (voir `data/README.md`).
+Équipe 17 (4 personnes) : Yassine, Aymane Bouhsain, Ayoub Saoud et un quatrième coéquipier. Les données de l'entreprise fictive ne sont pas incluses (voir `data/README.md`).
 
 ---
 # StockFish · Marée du Vieux-Port
