@@ -1,0 +1,122 @@
+[
+  {
+    "previous": {
+      "ttftMs": 862,
+      "cacheRead": 0,
+      "systemCharacters": 29797
+    },
+    "current": {
+      "ttftMs": 542,
+      "cacheRead": 6781,
+      "systemCharacters": 30198
+    }
+  },
+  {
+    "current": {
+      "ttftMs": 573,
+      "cacheRead": 20728,
+      "systemCharacters": 30198
+    },
+    "previous": {
+      "ttftMs": 527,
+      "cacheRead": 20583,
+      "systemCharacters": 29797
+    }
+  },
+  {
+    "previous": {
+      "ttftMs": 558,
+      "cacheRead": 20583,
+      "systemCharacters": 29797
+    },
+    "current": {
+      "ttftMs": 581,
+      "cacheRead": 20728,
+      "systemCharacters": 30198
+    }
+  },
+  {
+    "current": {
+      "ttftMs": 502,
+      "cacheRead": 20728,
+      "systemCharacters": 30198
+    },
+    "previous": {
+      "ttftMs": 593,
+      "cacheRead": 20583,
+      "systemCharacters": 29797
+    }
+  },
+  {
+    "previous": {
+      "ttftMs": 753,
+      "cacheRead": 20583,
+      "systemCharacters": 29797
+    },
+    "current": {
+      "ttftMs": 620,
+      "cacheRead": 20728,
+      "systemCharacters": 30198
+    }
+  },
+  {
+    "current": {
+      "ttftMs": 475,
+      "cacheRead": 20728,
+      "systemCharacters": 30198
+    },
+    "previous": {
+      "ttftMs": 557,
+      "cacheRead": 20583,
+      "systemCharacters": 29797
+    }
+  },
+  {
+    "previous": {
+      "ttftMs": 540,
+      "cacheRead": 20583,
+      "systemCharacters": 29797
+    },
+    "current": {
+      "ttftMs": 490,
+      "cacheRead": 20728,
+      "systemCharacters": 30198
+    }
+  },
+  {
+    "current": {
+      "ttftMs": 511,
+      "cacheRead": 20728,
+      "systemCharacters": 30198
+    },
+    "previous": {
+      "ttftMs": 590,
+      "cacheRead": 20583,
+      "systemCharacters": 29797
+    }
+  },
+  {
+    "previous": {
+      "ttftMs": 553,
+      "cacheRead": 20583,
+      "systemCharacters": 29797
+    },
+    "current": {
+      "ttftMs": 503,
+      "cacheRead": 20728,
+      "systemCharacters": 30198
+    }
+  },
+  {
+    "current": {
+      "ttftMs": 478,
+      "cacheRead": 20728,
+      "systemCharacters": 30198
+    },
+    "previous": {
+      "ttftMs": 491,
+      "cacheRead": 20583,
+      "systemCharacters": 29797
+    }
+  }
+]

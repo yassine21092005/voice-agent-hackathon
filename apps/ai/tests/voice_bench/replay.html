@@ -1,0 +1,62 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><title>Banc de mesure vocale</title>
+<pre id="status">Mesure en cours</pre><script type="module">
+import {SegmentPlayer} from "/bench/fixture/player.js";
+const params=new URLSearchParams(location.search);
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const round=ms=>Math.round(ms);
+async function turn(scenario, load, rep) {
+  const wav=await (await fetch("/bench/fixture/"+scenario)).arrayBuffer();
+  const rate=new DataView(wav).getUint32(28,true);
+  const ws=new WebSocket("ws://"+location.host+"/bench/voice");ws.binaryType="arraybuffer";
+  return new Promise(resolve=>{
+    let player, start, played, received, done, errs=0, tools=[], fin=false, modelEvents=[], sid, segments=0;
+    let timer=setTimeout(()=>finish("timeout"),65000);
+    const send=m=>ws.send(JSON.stringify(m));
+    function finish(problem) {
+      if(fin)return;fin=true;clearTimeout(timer);ws.close();player?.stop();
+      const t=done?.timings??{}, reply=done?.text??"";
+      const used=n=>tools.some(([name,ok])=>name===n&&ok);
+      const didNotOrder=!tools.some(([name,ok])=>ok&&["confirm_order","add_order_line","create_draft_order"].includes(name));
+      const valid=scenario==="ambiguous"?didNotOrder&&/[?？]/.test(reply):
+        scenario==="complaint"?didNotOrder&&reply.trim().length>0:scenario==="confirm"?used("confirm_order"):scenario==="available"?(/(?:4|quatre)\s*(?:kg|kilo)/i.test(reply))&&(used("get_product_stock")||used("find_alternatives")||used("check_product")):
+        scenario==="replacement"?(used("get_product_stock")||used("find_alternatives")||used("check_product"))&&/dorade|bar de ligne/i.test(reply):/l[ée]a|assistante?|commerciale?/i.test(reply);
+      resolve({scenario,load,rep,session:sid,elapsed: start===undefined?null:round(performance.now()-start),played,received,modelEvent:modelEvents[0]??null,modelCalls:modelEvents.length,
+        tools,errs,valid,problem:problem??null,timings:t,segments,usage:done?.usage??null});
+    }
+    async function audio() {
+      send({type:"audio_start",mime:"audio/wav"});
+      const t0=performance.now(), stride=Math.floor(rate/10);
+      for(let i=0;i<wav.byteLength;i+=stride){
+        if(fin)return;let end=Math.min(wav.byteLength,i+stride);ws.send(wav.slice(i,end));
+        await wait(Math.max(0,(end-44)*1000/rate-(performance.now()-t0)));
+      }
+      start=performance.now();send({type:"audio_end"});
+    }
+    ws.onopen=()=>send({type:"start",...(scenario==="confirm"?{orderId:"bench"}:{})});
+    ws.onerror=()=>finish("socket error");
+    ws.onclose=()=>{if(!fin)finish("socket closed")};
+    ws.onmessage=async e=>{
+      if(typeof e.data!=="string"){if(start!==undefined)received??=round(performance.now()-start);player?.push(e.data);return;}
+      const m=JSON.parse(e.data);
+      if(m.type==="ready"){sid=m.sessionId;await audio();}
+      if(m.type==="agent_audio_start"){segments++;player?.stop();player=new SegmentPlayer(m.mime,{
+        onPlaying:()=>{if(start!==undefined)played??=round(performance.now()-start);if(done)finish();},onEnded:()=>{} });}
+      if(m.type==="agent_audio_end")player?.end();
+      if(m.type==="agent_tool"&&typeof m.ok==="boolean")tools.push([m.name,m.ok,m.ms]);
+      if(m.type==="bench_model")modelEvents=m.firstEvents;
+      if(m.type==="error"){errs++;if(!m.recoverable)finish("provider or session error");}
+      if(m.type==="agent_done"){done=m;if(played!==undefined)finish();else {clearTimeout(timer);timer=setTimeout(()=>finish("no playback"),2500);}}
+    };
+  });
+}
+const cases=params.get("diagnostics")==="1"?["ambiguous","complaint"]:["identity","available","confirm","replacement"];
+const record=async row=>{await fetch("/bench/result",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(row)});};
+try{
+ for(let r=0;r<Number(params.get("n"));r++) {
+   for(let i=0;i<cases.length;i++)await record(await turn(cases[(i+r)%cases.length],1,r));
+ }
+ for(let r=0;r<Number(params.get("groups"));r++)
+   await Promise.all(Array.from({length:5},async(_,i)=>record(await turn(cases[(i+r)%cases.length],5,r))));
+ await record({finished:true});
+}catch(e){await record({fatal:e.name});}
+</script></html>

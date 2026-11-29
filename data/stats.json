@@ -1,0 +1,42 @@
+{
+  "slug": "maree-du-vieux-port",
+  "name": "Marée du Vieux-Port",
+  "trade": "marée",
+  "region": "Marseille et Provence",
+  "city": "Marseille",
+  "employees": 38,
+  "clients": 93,
+  "products": 59,
+  "suppliers": 8,
+  "orders": 34414,
+  "stockoutPct": 0.3,
+  "worstStockouts": [
+    "ROU-ROC:123",
+    "STP-MED:85",
+    "SOU-PRO:84",
+    "GRO-ROU:76",
+    "CON-BLA:39"
+  ],
+  "seedMB": 122.5,
+  "generationSeconds": 7.8,
+  "counts": {
+    "products": 59,
+    "clients": 93,
+    "clientPrices": 82,
+    "suppliers": 8,
+    "supplierPrices": 70,
+    "lots": 37463,
+    "stockMovements": 261288,
+    "orders": 34414,
+    "purchaseOrders": 6746,
+    "invoices": 14431,
+    "payments": 9576,
+    "routes": 5,
+    "routeRuns": 4170,
+    "clientEvents": 4332,
+    "supplierEvents": 1242,
+    "tags": 33,
+    "priceRules": 8,
+    "contextEntries": 1087
+  }
+}

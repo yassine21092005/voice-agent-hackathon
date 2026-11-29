@@ -1,0 +1,162 @@
+[
+  {
+    "endpoint_default": {
+      "ms": 247,
+      "closeMs": 1112,
+      "intact": true
+    },
+    "endpoint_650": {
+      "ms": 181,
+      "closeMs": 1112,
+      "intact": true
+    },
+    "legacy_voice": 346,
+    "female_default": 279,
+    "female_explicit": 152,
+    "normalization_ms_per_sentence": 0.04972065000038128
+  },
+  {
+    "endpoint_650": {
+      "ms": 236,
+      "closeMs": 1151,
+      "intact": true
+    },
+    "endpoint_default": {
+      "ms": 283,
+      "closeMs": 1158,
+      "intact": true
+    },
+    "female_default": 175,
+    "female_explicit": 126,
+    "legacy_voice": 191,
+    "normalization_ms_per_sentence": 0.08928325700253481
+  },
+  {
+    "endpoint_default": {
+      "ms": 197,
+      "closeMs": 1198,
+      "intact": true
+    },
+    "endpoint_650": {
+      "ms": 114,
+      "closeMs": 1109,
+      "intact": true
+    },
+    "female_explicit": 175,
+    "legacy_voice": 129,
+    "female_default": 197,
+    "normalization_ms_per_sentence": 0.04541286299354397
+  },
+  {
+    "endpoint_650": {
+      "ms": 129,
+      "closeMs": 1095,
+      "intact": true
+    },
+    "endpoint_default": {
+      "ms": 130,
+      "closeMs": 1107,
+      "intact": true
+    },
+    "legacy_voice": 178,
+    "female_default": 132,
+    "female_explicit": 134,
+    "normalization_ms_per_sentence": 0.051495368003088515
+  },
+  {
+    "endpoint_default": {
+      "ms": 223,
+      "closeMs": 1131,
+      "intact": true
+    },
+    "endpoint_650": {
+      "ms": 234,
+      "closeMs": 1156,
+      "intact": true
+    },
+    "female_default": 163,
+    "female_explicit": 115,
+    "legacy_voice": 127,
+    "normalization_ms_per_sentence": 0.04466019699611934
+  },
+  {
+    "endpoint_650": {
+      "ms": 118,
+      "closeMs": 1121,
+      "intact": true
+    },
+    "endpoint_default": {
+      "ms": 117,
+      "closeMs": 1093,
+      "intact": true
+    },
+    "female_explicit": 226,
+    "legacy_voice": 125,
+    "female_default": 129,
+    "normalization_ms_per_sentence": 0.04655748899676837
+  },
+  {
+    "endpoint_default": {
+      "ms": 141,
+      "closeMs": 1123,
+      "intact": true
+    },
+    "endpoint_650": {
+      "ms": 151,
+      "closeMs": 1092,
+      "intact": true
+    },
+    "legacy_voice": 163,
+    "female_default": 143,
+    "female_explicit": 198,
+    "normalization_ms_per_sentence": 0.043354248999094125
+  },
+  {
+    "endpoint_650": {
+      "ms": 234,
+      "closeMs": 1178,
+      "intact": true
+    },
+    "endpoint_default": {
+      "ms": 132,
+      "closeMs": 1119,
+      "intact": true
+    },
+    "female_default": 164,
+    "female_explicit": 137,
+    "legacy_voice": 123,
+    "normalization_ms_per_sentence": 0.05257293199974811
+  },
+  {
+    "endpoint_default": {
+      "ms": 193,
+      "closeMs": 1151,
+      "intact": true
+    },
+    "endpoint_650": {
+      "ms": 210,
+      "closeMs": 1164,
+      "intact": true
+    },
+    "female_explicit": 239,
+    "legacy_voice": 129,
+    "female_default": 166,
+    "normalization_ms_per_sentence": 0.051010841998504475
+  },
+  {
+    "endpoint_650": {
+      "ms": 209,
+      "closeMs": 1153,
+      "intact": true
+    },
+    "endpoint_default": {
+      "ms": 141,
+      "closeMs": 1101,
+      "intact": true
+    },
+    "legacy_voice": 202,
+    "female_default": 135,
+    "female_explicit": 178,
+    "normalization_ms_per_sentence": 0.044954480996239
+  }
+]

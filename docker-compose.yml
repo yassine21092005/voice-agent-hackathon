@@ -1,0 +1,90 @@
+# Voice ERP kit — `make setup` (first time) or `make up`, then open http://localhost:5173
+# Config: the single .env at the repo root (copy .env.example). Code changes reload live (bind mounts).
+name: rendu-final
+
+x-common: &common
+  env_file: .env
+  restart: unless-stopped
+
+services:
+  backend:
+    <<: *common
+    build: { context: ., dockerfile: docker/python.Dockerfile, args: { APP: backend } }
+    image: rendu-final/backend:dev
+    command: uvicorn app.main:app --host 0.0.0.0 --port 4000 --reload --reload-dir app --timeout-graceful-shutdown 2
+    environment:
+      API_PORT: "4000"
+      DATA_DIR: /data
+      DB_PATH: /db/erp.db
+    volumes:
+      - ./apps/backend/app:/app/apps/backend/app
+      - ${DATA_DIR:-./data}:/data:ro
+      - erp-db:/db
+    ports: ["${API_PORT:-4000}:4000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; urllib.request.urlopen('http://localhost:4000/api/meta', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 40
+
+  ai:
+    <<: *common
+    build: { context: ., dockerfile: docker/python.Dockerfile, args: { APP: ai } }
+    image: rendu-final/ai:dev
+    command: uvicorn app.main:app --host 0.0.0.0 --port 4100 --reload --reload-dir app --timeout-graceful-shutdown 2
+    environment:
+      AI_PORT: "4100"
+      DATA_DIR: /data
+      ERP_API_URL: http://backend:4000
+      AI_OUTBOX_PATH: /var/lib/voice-audit/turns.db
+    volumes:
+      - voice-audit:/var/lib/voice-audit
+      - ./apps/ai/app:/app/apps/ai/app
+      - ./apps/ai/logs:/app/apps/ai/logs # voice turn logs (TURN_LOG_DIR), readable on the host
+      - ${DATA_DIR:-./data}:/data:ro
+    ports: ["${AI_PORT:-4100}:4100"]
+    depends_on:
+      backend: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:4100/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 40
+
+  previsions:
+    cpus: 0.75
+    build: { context: ., dockerfile: docker/python.Dockerfile, args: { APP: backend } }
+    command: uvicorn app.previsions_main:app --host 0.0.0.0 --port 4000
+    environment:
+      FORECAST_DB_PATH: /db/erp.db
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      - erp-db:/db:ro
+      - ./apps/backend/app:/app/apps/backend/app:ro
+    depends_on:
+      backend: { condition: service_healthy }
+  web:
+    <<: *common
+    build: { context: ., dockerfile: docker/web.Dockerfile }
+    command: pnpm --filter @kit/web exec vite --config vite.previsions.config.ts
+    image: rendu-final/web:dev
+    environment:
+      FORECAST_TARGET: http://previsions:4000
+      WEB_PORT: "5173"
+      WEB_HOST: 0.0.0.0
+      VITE_API_TARGET: http://backend:4000
+      VITE_AI_TARGET: http://ai:4100
+      CHOKIDAR_USEPOLLING: "true"
+    volumes:
+      - ./apps/web/src:/app/apps/web/src
+      - ./apps/web/public:/app/apps/web/public
+      - ./apps/web/index.html:/app/apps/web/index.html
+      - ./packages/shared/src:/app/packages/shared/src
+    ports: ["${WEB_PORT:-5173}:5173"]
+    depends_on:
+      backend: { condition: service_healthy }
+      ai: { condition: service_started }
+
+volumes:
+  voice-audit:
+  erp-db:

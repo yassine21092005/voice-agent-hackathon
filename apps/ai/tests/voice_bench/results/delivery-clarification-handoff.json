@@ -1,0 +1,230 @@
+[
+  {
+    "scenario": "ambiguous",
+    "load": 1,
+    "rep": 0,
+    "session": "2f32aacf-280e-49e2-8f0a-2c1326e3d693",
+    "elapsed": 4289,
+    "played": 4288,
+    "received": 3913,
+    "modelEvent": 900,
+    "modelCalls": 2,
+    "tools": [
+      [
+        "check_product",
+        true,
+        163
+      ]
+    ],
+    "errs": 0,
+    "valid": true,
+    "problem": null,
+    "timings": {
+      "sttMs": 1020,
+      "llmFirstTokenMs": 2353,
+      "llmTotalMs": 2405,
+      "toolMs": 163,
+      "acknowledged": false,
+      "usefulAudioMs": 3887,
+      "ttsFirstByteMs": 486,
+      "ttsTotalMs": 808,
+      "totalMs": 3887
+    },
+    "segments": 1,
+    "usage": {
+      "inputTokens": 6,
+      "outputTokens": 96,
+      "cacheCreationInputTokens": 10263,
+      "cacheReadInputTokens": 9997
+    }
+  },
+  {
+    "scenario": "complaint",
+    "load": 1,
+    "rep": 0,
+    "session": "f90bd8ce-4196-47c7-abb3-b2d71597bf1c",
+    "elapsed": 2156,
+    "played": 1757,
+    "received": 1731,
+    "modelEvent": 937,
+    "modelCalls": 1,
+    "tools": [],
+    "errs": 0,
+    "valid": true,
+    "problem": null,
+    "timings": {
+      "sttMs": 254,
+      "llmFirstTokenMs": 1016,
+      "llmTotalMs": 1455,
+      "acknowledged": false,
+      "usefulAudioMs": 1723,
+      "ttsFirstByteMs": 281,
+      "ttsTotalMs": 704,
+      "totalMs": 1723
+    },
+    "segments": 1,
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 70,
+      "cacheCreationInputTokens": 110,
+      "cacheReadInputTokens": 9901
+    },
+    "handoffPersisted": true,
+    "handoffObservedMs": 79,
+    "auditPresent": true,
+    "transcriptIntent": "réclamation"
+  },
+  {
+    "scenario": "complaint",
+    "load": 1,
+    "rep": 1,
+    "session": "8c844c0d-d65f-41e5-9404-df8b4d1d9e63",
+    "elapsed": 2494,
+    "played": 2207,
+    "received": 2189,
+    "modelEvent": 1233,
+    "modelCalls": 1,
+    "tools": [],
+    "errs": 0,
+    "valid": true,
+    "problem": null,
+    "timings": {
+      "sttMs": 414,
+      "llmFirstTokenMs": 1289,
+      "llmTotalMs": 1701,
+      "acknowledged": false,
+      "usefulAudioMs": 2185,
+      "ttsFirstByteMs": 294,
+      "ttsTotalMs": 600,
+      "totalMs": 2185
+    },
+    "segments": 1,
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 71,
+      "cacheCreationInputTokens": 0,
+      "cacheReadInputTokens": 10011
+    },
+    "handoffPersisted": true,
+    "handoffObservedMs": 125,
+    "auditPresent": true,
+    "transcriptIntent": "réclamation"
+  },
+  {
+    "scenario": "ambiguous",
+    "load": 1,
+    "rep": 1,
+    "session": "155b108b-ee54-423f-8bbc-2c301b3b2012",
+    "elapsed": 2445,
+    "played": 2082,
+    "received": 2064,
+    "modelEvent": 651,
+    "modelCalls": 2,
+    "tools": [
+      [
+        "check_product",
+        true,
+        19
+      ]
+    ],
+    "errs": 0,
+    "valid": true,
+    "problem": null,
+    "timings": {
+      "sttMs": 135,
+      "llmFirstTokenMs": 1697,
+      "llmTotalMs": 1707,
+      "toolMs": 19,
+      "acknowledged": false,
+      "usefulAudioMs": 2059,
+      "ttsFirstByteMs": 221,
+      "ttsTotalMs": 603,
+      "totalMs": 2059
+    },
+    "segments": 1,
+    "usage": {
+      "inputTokens": 6,
+      "outputTokens": 109,
+      "cacheCreationInputTokens": 0,
+      "cacheReadInputTokens": 20260
+    }
+  },
+  {
+    "scenario": "ambiguous",
+    "load": 1,
+    "rep": 2,
+    "session": "f59ea011-2594-4fcc-b22c-0137613be99a",
+    "elapsed": 2640,
+    "played": 2267,
+    "received": 2253,
+    "modelEvent": 665,
+    "modelCalls": 2,
+    "tools": [
+      [
+        "check_product",
+        true,
+        23
+      ]
+    ],
+    "errs": 0,
+    "valid": true,
+    "problem": null,
+    "timings": {
+      "sttMs": 311,
+      "llmFirstTokenMs": 1744,
+      "llmTotalMs": 1756,
+      "toolMs": 23,
+      "acknowledged": false,
+      "usefulAudioMs": 2250,
+      "ttsFirstByteMs": 190,
+      "ttsTotalMs": 576,
+      "totalMs": 2250
+    },
+    "segments": 1,
+    "usage": {
+      "inputTokens": 6,
+      "outputTokens": 109,
+      "cacheCreationInputTokens": 0,
+      "cacheReadInputTokens": 20260
+    }
+  },
+  {
+    "scenario": "complaint",
+    "load": 1,
+    "rep": 2,
+    "session": "ca5657dc-88ac-490d-981f-8b45182ccae3",
+    "elapsed": 1664,
+    "played": 1389,
+    "received": 1376,
+    "modelEvent": 667,
+    "modelCalls": 1,
+    "tools": [],
+    "errs": 0,
+    "valid": true,
+    "problem": null,
+    "timings": {
+      "sttMs": 127,
+      "llmFirstTokenMs": 685,
+      "llmTotalMs": 1257,
+      "acknowledged": false,
+      "usefulAudioMs": 1373,
+      "ttsFirstByteMs": 348,
+      "ttsTotalMs": 636,
+      "totalMs": 1373
+    },
+    "segments": 1,
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 68,
+      "cacheCreationInputTokens": 0,
+      "cacheReadInputTokens": 10011
+    },
+    "handoffPersisted": true,
+    "handoffObservedMs": 124,
+    "auditPresent": true,
+    "transcriptIntent": "réclamation"
+  },
+  {
+    "finished": true
+  }
+]

@@ -1,0 +1,58 @@
+{
+  "cc3b263": {
+    "BASE_RULES": 1270,
+    "VOICE_RULES": 780
+  },
+  "03cb95e": {
+    "BASE_RULES": 1497,
+    "VOICE_RULES": 4360
+  },
+  "828796f": {
+    "BASE_RULES": 1646,
+    "VOICE_RULES": 205
+  },
+  "00495ec": {
+    "BASE_RULES": 1743,
+    "VOICE_RULES": 4628
+  },
+  "6d575a1": {
+    "BASE_RULES": 1743,
+    "VOICE_RULES": 5327
+  },
+  "4ab47de": {
+    "BASE_RULES": 1743,
+    "VOICE_RULES": 5728
+  },
+  "258dde0": {
+    "BASE_RULES": 1743,
+    "VOICE_RULES": 5728
+  },
+  "a205248": {
+    "BASE_RULES": 2049,
+    "VOICE_RULES": 8750
+  },
+  "35f27bd": {
+    "BASE_RULES": 2049,
+    "VOICE_RULES": 9170
+  },
+  "a0c0a77": {
+    "BASE_RULES": 2300,
+    "VOICE_RULES": 9652
+  },
+  "608da73": {
+    "BASE_RULES": 2300,
+    "VOICE_RULES": 12078
+  },
+  "c091122": {
+    "BASE_RULES": 2300,
+    "VOICE_RULES": 12078
+  },
+  "a9743e6": {
+    "BASE_RULES": 1743,
+    "VOICE_RULES": 5728
+  },
+  "speed": {
+    "BASE_RULES": 1646,
+    "VOICE_RULES": 205
+  }
+}

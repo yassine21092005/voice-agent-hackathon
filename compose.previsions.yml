@@ -1,0 +1,25 @@
+# Use with docker-compose.yml. The forecast container cannot write to the ERP volume.
+services:
+  backend:
+    image: ayoub-website/backend:dev
+  ai:
+    image: ayoub-website/ai:dev
+  previsions:
+    cpus: 0.75
+    build: { context: ., dockerfile: docker/python.Dockerfile, args: { APP: backend } }
+    command: uvicorn app.previsions_main:app --host 0.0.0.0 --port 4000
+    environment:
+      FORECAST_DB_PATH: /db/erp.db
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      - erp-db:/db:ro
+      - ./apps/backend/app:/app/apps/backend/app:ro
+    depends_on:
+      backend: { condition: service_healthy }
+  web:
+    image: ayoub-website/web:dev
+    command: pnpm --filter @kit/web exec vite --config vite.previsions.config.ts
+    environment:
+      FORECAST_TARGET: http://previsions:4000
+    volumes:
+      - ./apps/web/vite.previsions.config.ts:/app/apps/web/vite.previsions.config.ts:ro
