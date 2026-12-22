@@ -2,7 +2,7 @@
 
 Projet d'équipe (4 personnes) : un agent vocal qui prend les commandes téléphoniques de nuit d'un mareyeur et agit directement dans l'ERP (Python/FastAPI, React, Claude, Soniox, ElevenLabs).
 
-**Mes contributions (Yassine) :** cadrage du cas d'usage et pilotage de l'équipe ; intégration des travaux en parallèle ; la « Salle des appels » (agents IA qui appellent des clients en parallèle pour écouler le stock qui périme, prix plancher et réservation de stock transactionnelle dans l'ERP) ; banc de mesure de latence vocale et correctifs (premier son ~2,4 s → ~1,7 s).
+**Mes contributions  :** cadrage du cas d'usage et pilotage de l'équipe ; intégration des travaux en parallèle ; la « Salle des appels » (agents IA qui appellent des clients en parallèle pour écouler le stock qui périme, prix plancher et réservation de stock transactionnelle dans l'ERP) ; banc de mesure de latence vocale et correctifs (premier son ~2,4 s → ~1,7 s).
 
 
 
